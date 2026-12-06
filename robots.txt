@@ -1,4 +1,4 @@
-# Moteurs de recherche et moteurs de réponse IA : bienvenus.
+# Search engines and AI answer engines: welcome.
 User-agent: *
 Allow: /
 
