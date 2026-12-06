@@ -10,4 +10,5 @@ Address: 477 & 478 Hup Guan Street, Kandal Village, Siem Reap, Cambodia
 - [Sirivan's Story](https://loicdumas-pliant.github.io/maison-sirivan/our-story/): Born in Phnom Penh,
 - [Visit the boutique](https://loicdumas-pliant.github.io/maison-sirivan/visit/): Find our collection in Cambodia
 - [The collections](https://loicdumas-pliant.github.io/maison-sirivan/collections/): Maison means home, and a house has many rooms. Sirivan designs what you wear and what you live with — and we choose a few things from…
+- [Sirivan Style](https://loicdumas-pliant.github.io/maison-sirivan/journal/style/): Parisian Roots
 
