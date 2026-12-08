@@ -49,8 +49,8 @@ h1 { font-size: clamp(2.6rem, 1.4rem + 5.2vw, 6.2rem); line-height: 0.98; letter
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6'%3E%3Cline x1='2' y1='3.7' x2='8.6' y2='3.7' stroke='rgba(0,0,0,0.13)' stroke-width='1.2' stroke-linecap='round'/%3E%3Cline x1='2' y1='3' x2='8.6' y2='3' stroke='%23B8871A' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 5px / 11px 6px repeat-x;
 }
 .brand { align-items: flex-start; }
-.brand-logo { display: block; block-size: 6.5rem; inline-size: auto; margin-block-end: 0.35rem; }
-@media (max-width: 39.99rem) { .brand-logo { block-size: 4.5rem; } }
+.brand-logo { display: block; block-size: 2.6rem; inline-size: auto; max-inline-size: 100%; margin-block-end: 0.5rem; }
+@media (max-width: 39.99rem) { .brand-logo { block-size: 1.9rem; } }
 .brand-tagline { font-size: 0.8rem; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-ink); }
 /* menu: each item in a coloured pocket — red, jade, saffron, indigo (4 colours, one per item)
    compact size: fits on one line from 320 px; the shape is on ::before so the keyboard focus outline
@@ -146,6 +146,6 @@ figcaption { color: var(--color-muted); }
 /* footer: charcoal, Leboeuk diamond watermark */
 .site-footer { background: var(--color-ink) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><g fill='none' stroke='%23EFE9DD' stroke-opacity='0.10' stroke-width='1.5'><path d='M20 2 L38 20 L20 38 L2 20Z'/><path d='M20 10 L30 20 L20 30 L10 20Z'/></g><path d='M20 17 L23 20 L20 23 L17 20Z' fill='%23D9A21B' fill-opacity='0.35'/></svg>") 0 0 / 40px 40px repeat; color: #D8D0C1; border: 0; }
 .site-footer a, .footer-links a { color: #fff; }
-.footer-logo { display: block; block-size: 3.5rem; inline-size: auto; margin-block-end: var(--space-s); }
+.footer-logo { display: block; block-size: 2.2rem; inline-size: auto; max-inline-size: 100%; margin-block-end: var(--space-s); }
 .site-footer :focus-visible { outline-color: var(--color-saffron); }
 .post h2 { font-style: normal; }
