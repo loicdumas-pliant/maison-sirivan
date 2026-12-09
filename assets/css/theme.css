@@ -353,6 +353,25 @@ html:has(body.home-slides) { scroll-snap-type: y proximity; }
   .home-slides .slide-quarter { block-size: 28svh; }
 }
 
+/* 12a. Photos AND text on one slide (two photos, or a collage): on a wide screen, the photos on the
+   left and the title and text on the right, so that the whole slide fits on the screen */
+@media (min-width: 56rem) {
+  .home-slides .section:has(.gallery) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(10, auto);
+    align-content: center; column-gap: clamp(2rem, 5vw, 6rem); row-gap: 0.9rem; text-align: start; padding-inline: clamp(1.5rem, 5vw, 6rem); }
+  .home-slides .section:has(.gallery) .gallery { grid-column: 1; grid-row: 1 / span 10; align-self: center; margin: 0; }
+  .home-slides .section:has(.gallery) > h2,
+  .home-slides .section:has(.gallery) .section-body > :not(.gallery) { grid-column: 2; justify-self: start; text-align: start; }
+  .home-slides .section:has(.gallery) .section-body > p,
+  .home-slides .section:has(.gallery) .section-body > ul > li { text-align: start; }
+  .home-slides .section:has(.gallery) .section-body > ul > li + li::before { margin-inline: 0; }
+  .home-slides .section:has(.slide-half) .gallery { gap: 1.2rem; }
+  .home-slides .section:has(.slide-half) .gallery { inline-size: 100%; justify-content: flex-end; }
+  .home-slides .section:has(.slide-half) .slide-half { block-size: auto; inline-size: calc(50% - 0.6rem); max-block-size: 72svh; }
+  .home-slides .section .gallery:has(.slide-quarter) { grid-template-columns: repeat(2, min(24vw, 34svh)); }
+  .home-slides .section:has(.gallery) .slide-quarter { block-size: min(34svh, 30vw); }
+}
+
 /* 12b. Text of the home slides: Cormorant Garamond italic; lists marked with a stitch ---------- */
 .home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
 .home-slides .section-body > blockquote, .home-slides .page > .page-header .lead {
