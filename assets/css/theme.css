@@ -20,14 +20,17 @@
   --color-accent: #111111;
   --color-grey: #F2F2F2;         /* grounds of the photo cards and of the footer */
   --vivid: #D6202A;              /* red lacquer: underline of the links, hover of the button */
-  --caps: 0.72rem;               /* small capitals: menus, labels, titles of sections */
-  --text-s: 0.84rem;             /* text in miniature (under a title, product details) */
+  --caps: 0.84rem;               /* small capitals: menus, labels, titles of sections */
+  --text-s: 0.95rem;             /* text in small type (under a title, product details) */
   --tracking-caps: 0.07em;
   --page-max: 84rem;
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.2rem);
   --header-h: 4.2rem;
 }
-body { font-size: 0.95rem; letter-spacing: 0.005em; }
+/* the whole scale of the site grows with the screen: 1rem = 16px on a phone and up to about
+   1000px wide, 18px at 1350px, 20px from 1650px on (every size of this theme is in rem) */
+html { font-size: clamp(16px, 4.6px + 0.98vw, 20px); }
+body { font-size: 1rem; letter-spacing: 0.005em; }
 
 /* small capitals, one style for every label of the site */
 .site-nav a, .lang a, .brand-tagline, .breadcrumb, .page-meta, .post-date, .product-kicker,
@@ -69,7 +72,7 @@ body:has(.page > .cover) .site-header :focus-visible { outline-color: #fff; }
 
 /* 3. Page header (pages without a cover photo): title in small capitals, centred ---- */
 .page-header { max-width: 46rem; margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
-.page-header h1 { max-width: none; font-weight: 700; }
+.page-header h1 { max-width: none; font-weight: 700; font-size: clamp(1.05rem, 0.75rem + 0.9vw, 1.75rem); letter-spacing: 0.05em; line-height: 1.25; }
 .page-header .lead { max-width: 36rem; margin: 0.8rem auto 0; font-size: var(--text-s); line-height: 1.7; color: var(--color-ink); }
 .page-meta { color: var(--color-muted); margin-block-end: 0.6rem; }
 .breadcrumb ol { justify-content: center; align-items: center; font-size: inherit; margin-block-end: 0.8rem; }
@@ -88,7 +91,8 @@ body:has(.page > .cover) .site-header :focus-visible { outline-color: #fff; }
   position: absolute; z-index: 2; inset: 0 0 auto 0; block-size: 100svh; max-width: none; margin: 0;
   display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
   padding: 0 var(--gutter) 7svh; color: #fff; }
-.page:has(> .cover) > .page-header .lead { color: #fff; font-size: 0.75rem; }
+.page:has(> .cover) > .page-header .lead { color: #fff; font-size: clamp(1rem, 0.8rem + 0.4vw, 1.25rem); }
+.page:has(> .cover) > .page-header h1 { font-size: clamp(1.2rem, 0.7rem + 1.6vw, 2.6rem); letter-spacing: 0.05em; line-height: 1.15; }
 .page:has(> .cover) > .page-header a { color: #fff; }
 @media (min-width: 60rem) {          /* base.css puts a portrait cover beside the title: not here;
                                         an upright photo is cut at the bottom only (heads kept) */
@@ -103,9 +107,9 @@ body:has(.page > .cover) .site-header :focus-visible { outline-color: #fff; }
 .intro { max-width: 36rem; margin: 0 auto clamp(2rem, 5vw, 4rem); text-align: center; font-size: var(--text-s); line-height: 1.75; }
 .section { display: block; max-width: 38rem; margin-inline: auto; padding-block: clamp(2rem, 5vw, 3.5rem); border: 0; }
 .section + .section { border-block-start: 1px solid var(--color-line-soft); }
-.section h2 { position: static; font-weight: 700; margin-block-end: 1.2rem; text-align: center; }
+.section h2 { position: static; font-weight: 700; margin-block-end: 1.2rem; text-align: center; font-size: 0.95rem; }
 .section h2::before { content: none; display: none; }
-.section-body { max-width: none; font-size: 0.92rem; line-height: 1.8; }
+.section-body { max-width: none; font-size: 1rem; line-height: 1.75; }
 .section-body h3 { font-size: var(--caps); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin-block: 1.8rem 0.6rem; }
 .section-body ul { padding-inline-start: 1.1em; }
 .section-body ul > li::marker { content: "—  "; color: var(--color-muted); }
@@ -117,7 +121,7 @@ blockquote { border-inline-start: 2px solid var(--vivid); font-size: 1.15rem; li
 .section-body > .figure img { inline-size: 100%; }
 .section-body > .gallery { margin: 2.2rem calc(50% - min(48vw, 40rem)); gap: 2px; }
 .gallery .figure img { aspect-ratio: 4 / 5; }
-figcaption { font-size: 0.72rem; text-align: center; }
+figcaption { font-size: 0.82rem; text-align: center; }
 .gallery-link::after { display: none; }
 /* the call to action of a section: small capitals underlined in red (the "Discover" of fashion sites) */
 .cta { margin-block-start: 1.4rem; text-align: center; }
@@ -146,7 +150,7 @@ figcaption { font-size: 0.72rem; text-align: center; }
 .product-main img, .product-thumbs img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; clip-path: none; background: var(--color-grey); }
 .product-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin: 2px 0 0; }
 .product-thumbs li:only-child, .product-thumbs li:nth-child(3):last-child { grid-column: 1 / -1; }
-.product-info h1 { font-weight: 700; margin: 0.3rem 0 0.15rem; }
+.product-info h1 { font-weight: 700; margin: 0.3rem 0 0.15rem; font-size: clamp(1.15rem, 0.8rem + 0.8vw, 1.6rem); letter-spacing: 0.05em; }
 .product-kicker { color: var(--color-muted); font-weight: 400; }
 .product-designation { color: var(--color-ink); margin: 0 0 0.5rem; }
 .product-price { font-weight: 400; }
@@ -158,18 +162,18 @@ figcaption { font-size: 0.72rem; text-align: center; }
 .swatches a:hover { outline-color: var(--color-ink); }
 .swatches img { inline-size: 3.2rem; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.4rem; }
-.sizes li { box-shadow: inset 0 0 0 1px var(--color-line-soft); font-weight: 400; font-size: 0.7rem; padding: 0.65rem 0.2rem; margin: 0; }
+.sizes li { box-shadow: inset 0 0 0 1px var(--color-line-soft); font-weight: 400; font-size: 0.8rem; padding: 0.65rem 0.2rem; margin: 0; }
 .sizes .size-out { color: #B5B5B5; }
-.product-order-lead { margin-block: 0 0.8rem; font-size: 0.72rem; line-height: 1.6; }
+.product-order-lead { margin-block: 0 0.8rem; font-size: 0.85rem; line-height: 1.6; }
 .product-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.6rem; }
 .product .button { justify-content: center; min-block-size: 46px; padding: 0.8rem 0.6rem; background: var(--color-ink); color: #fff; font-weight: 400; box-shadow: none; }
 .product .button:first-child { grid-column: 1 / -1; min-block-size: 52px; }
 .product .button:hover { background: var(--vivid); color: #fff; }
 .product .button-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
 .product .button-quiet:hover { background: var(--color-ink); color: #fff; }
-.product-facts { margin: 0; font-size: 0.75rem; border-block-start: 1px solid var(--color-line-soft); }
+.product-facts { margin: 0; font-size: 0.9rem; border-block-start: 1px solid var(--color-line-soft); }
 .product-facts div { grid-template-columns: 7rem 1fr; padding-block: 0.75rem; }
-.product-facts dt { text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: 0.68rem; }
+.product-facts dt { text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: 0.78rem; }
 @media (min-width: 56rem) {
   .product { display: grid; grid-template-columns: 58vw minmax(0, 1fr); }
   .product-top { display: contents; }
@@ -200,10 +204,10 @@ figcaption { font-size: 0.72rem; text-align: center; }
 .colour-name { font-weight: 700; margin-block-start: 0.7rem; }
 .colour-fabric { color: var(--color-muted); }
 .colour .sizes { justify-content: center; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); }
-.colour .sizes li { padding: 0.35rem 0.1rem; font-size: 0.64rem; }
+.colour .sizes li { padding: 0.35rem 0.1rem; font-size: 0.74rem; }
 .colour-order a { text-decoration: none; border-block-end: 1px solid var(--vivid); }
 .colour:target img { outline: 2px solid var(--vivid); }
-.product-story { max-width: 40rem; margin-inline: auto; font-size: 0.9rem; line-height: 1.8; }
+.product-story { max-width: 40rem; margin-inline: auto; font-size: 1rem; line-height: 1.8; }
 .product-story h3 { font-size: var(--caps); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin-block: 1.6rem 0.5rem; }
 .product-related { margin: 0; padding-inline: var(--gutter); margin-block-start: clamp(3rem, 7vw, 5rem); padding-block-end: clamp(2.5rem, 6vw, 4rem); background: var(--color-grey); }
 .product-related .product-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: var(--page-max); margin: 0 auto; }
@@ -215,22 +219,22 @@ figcaption { font-size: 0.72rem; text-align: center; }
 /* 8. Journal: list of articles in small capitals, centred ----------------------------------- */
 .posts { max-width: 44rem; margin-inline: auto; border-block-start: 1px solid var(--color-line-soft); }
 .post { padding-block: 2rem; text-align: center; }
-.post h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; }
+.post h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; }
 .post h2 a { text-decoration: none; }
 .post h2 a:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
 .post-date { color: var(--color-muted); margin-block: 0.5rem 0.7rem; }
 .post p:not(.post-date) { font-size: var(--text-s); line-height: 1.7; max-width: 34rem; margin-inline: auto; }
 .journal-empty { margin-inline: auto; text-align: center; }
 /* an article: a larger title, the text in one column */
-.page-article > .page-header h1 { font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem); letter-spacing: 0.04em; line-height: 1.3; }
+.page-article > .page-header h1 { font-size: clamp(1.3rem, 0.8rem + 1.6vw, 2.4rem); letter-spacing: 0.04em; line-height: 1.3; }
 
 /* 9. Visit: each place = text, card and map side by side --------------------------------- */
 .place { display: grid; gap: 1.2rem; margin-block: 1.6rem; padding: 0; border: 0; }
 .contact-card { border-block-start: 1px solid var(--color-line-soft); }
 .contact-name { font-size: var(--caps); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
-.contact-card dl div { grid-template-columns: 7rem 1fr; font-size: 0.82rem; padding-block: 0.6rem; }
-.contact-card dt { color: var(--color-muted); font-size: 0.66rem; }
-.place-address { font-size: 0.85rem; }
+.contact-card dl div { grid-template-columns: 7rem 1fr; font-size: 0.92rem; padding-block: 0.6rem; }
+.contact-card dt { color: var(--color-muted); font-size: 0.76rem; }
+.place-address { font-size: 0.95rem; }
 .m-ground { fill: #EDEDED; }
 .m-route, .m-pin path { stroke: var(--vivid); }
 .m-pin path { fill: var(--vivid); stroke: none; }
@@ -277,10 +281,10 @@ html:has(body.home-slides) { scroll-snap-type: y proximity; }
 .home-slides .section:nth-of-type(3n) { --slide-bg: #F2F0EB; }
 .home-slides .section-body { display: contents; }
 .home-slides .section h2 { color: inherit; margin: 0; max-inline-size: 40ch; align-self: center; text-align: center;
-  font-size: clamp(0.8rem, 0.45rem + 0.75vw, 1.35rem); }     /* grows with the screen: 13px on a phone, 18px at 1440, 22px max */
+  font-size: clamp(1rem, 0.6rem + 1vw, 1.8rem); }     /* grows with the screen (with the slides without photo, larger again) */
 .home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
 .home-slides .section-body > blockquote {
-  font-size: clamp(0.85rem, 0.55rem + 0.5vw, 1.15rem); line-height: 1.65; max-inline-size: 38em; margin: 0; color: inherit; border: 0; padding: 0; }
+  font-size: clamp(1rem, 0.8rem + 0.4vw, 1.25rem); line-height: 1.6; max-inline-size: 38em; margin: 0; color: inherit; border: 0; padding: 0; }
 .home-slides .section-body > ul, .home-slides .section-body > ol { list-style: none; }
 .home-slides .section-body > ul > li::marker { content: none; }
 .home-slides .section-body > ol > li { padding: 0; border: 0; }
@@ -289,8 +293,18 @@ html:has(body.home-slides) { scroll-snap-type: y proximity; }
 .home-slides .cta { margin-block-start: 0.5rem; }
 .home-slides .cta a { font-size: clamp(0.72rem, 0.5rem + 0.45vw, 1rem); }
 /* title and lead of the cover of the home page: same scale as the slides */
-.home-slides .page > .page-header h1 { font-size: clamp(0.85rem, 0.5rem + 0.8vw, 1.45rem); }
-.home-slides .page > .page-header .lead { font-size: clamp(0.85rem, 0.55rem + 0.5vw, 1.15rem); max-width: 38em; }
+.home-slides .page > .page-header h1 { font-size: clamp(1.2rem, 0.7rem + 1.6vw, 2.6rem); }
+.home-slides .page > .page-header .lead { font-size: clamp(1rem, 0.8rem + 0.4vw, 1.25rem); max-width: 38em; }
+/* a slide without photo: the text is the picture, in large type */
+.home-slides .section:not(:has(figure)) { gap: clamp(0.8rem, 0.4rem + 1vw, 1.6rem); }
+.home-slides .section:not(:has(figure)) h2 { font-size: clamp(1.4rem, 0.8rem + 2.2vw, 3.2rem); letter-spacing: 0.05em; line-height: 1.15; max-inline-size: 22ch; }
+.home-slides .section:not(:has(figure)) .section-body > p,
+.home-slides .section:not(:has(figure)) .section-body > ul,
+.home-slides .section:not(:has(figure)) .section-body > ol,
+.home-slides .section:not(:has(figure)) .section-body > blockquote { font-size: clamp(1rem, 0.75rem + 0.6vw, 1.45rem); line-height: 1.6; max-inline-size: 34em; }
+.home-slides .section:not(:has(figure)) .section-body > ul > li + li,
+.home-slides .section:not(:has(figure)) .section-body > ol > li + li { margin-block-start: 0.5em; }
+.home-slides .section:not(:has(figure)) .cta a { font-size: clamp(0.8rem, 0.6rem + 0.45vw, 1.1rem); }
 /* one photo: the whole screen, the text at the bottom on a shadow */
 .home-slides .section:has(> .section-body > .slide-full) { justify-content: flex-end; color: #fff; }
 .home-slides .slide-full { position: absolute; inset: 0; z-index: -2; margin: 0; }
