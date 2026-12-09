@@ -7,9 +7,18 @@
    the swatches and "You may also like" of the product pages "product_extras": true (Folio build 20).
    ========================================================================== */
 
+/* 0. Fonts (OFL, fonts/LICENSES.txt): Inter for the site, Cormorant Garamond italic for the
+   text of the home slides --------------------------------------------------------------------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+
 /* 1. Variables -------------------------------------------------------------- */
 :root {
-  --font-text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-text);
   --font-mono: var(--font-text);
   --color-ink: #111111;
@@ -20,16 +29,17 @@
   --color-accent: #111111;
   --color-grey: #F2F2F2;         /* grounds of the photo cards and of the footer */
   --vivid: #D6202A;              /* red lacquer: underline of the links, hover of the button */
-  --caps: 0.84rem;               /* small capitals: menus, labels, titles of sections */
+  --font-slide: "Cormorant Garamond", Garamond, Georgia, serif;   /* text of the home slides */
+  --caps: 0.86rem;               /* small capitals: menus, labels, titles of sections */
   --text-s: 0.95rem;             /* text in small type (under a title, product details) */
   --tracking-caps: 0.07em;
   --page-max: 84rem;
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.2rem);
   --header-h: 4.2rem;
 }
-/* the whole scale of the site grows with the screen: 1rem = 16px on a phone and up to about
-   1000px wide, 18px at 1350px, 20px from 1650px on (every size of this theme is in rem) */
-html { font-size: clamp(16px, 4.6px + 0.98vw, 20px); }
+/* the whole scale of the site grows with the screen: 1rem = 17px on a phone and up to about
+   1050px wide, 20px at 1350px, 22px from 1580px on (every size of this theme is in rem) */
+html { font-size: clamp(17px, 7px + 0.95vw, 22px); scroll-padding-block-start: var(--header-h); }   /* anchors and slides stop under the fixed header */
 body { font-size: 1rem; letter-spacing: 0.005em; }
 
 /* small capitals, one style for every label of the site */
@@ -61,14 +71,27 @@ a:hover { text-decoration-thickness: 2px; }
   .site-header-inner { flex-direction: column; align-items: stretch; gap: 0.4rem; padding-block: 0.7rem 0.5rem; }
   .brand { position: static; translate: none; align-self: center; }
   .brand-logo { block-size: 1.45rem; }
-  .site-nav ul { flex-wrap: nowrap; justify-content: center; gap: 0 1.1rem; overflow-x: auto; }
+  .site-nav ul { flex-wrap: nowrap; justify-content: center; gap: 0 1rem; overflow-x: auto; }
+  .site-nav a { font-size: 0.74rem; white-space: nowrap; }
   .site-nav li:nth-child(2) { margin-inline-end: 0; }
   .lang { position: absolute; inset-inline-end: var(--gutter); inset-block-start: 0.6rem; margin: 0; }
 }
 /* on a page that opens on a full-screen photo, the header lies on it, in white */
-body:has(.page > .cover) .site-header { position: absolute; inset: 0 0 auto 0; background: transparent; color: #fff; }
-body:has(.page > .cover) .brand-logo { filter: invert(1); }
-body:has(.page > .cover) .site-header :focus-visible { outline-color: #fff; }
+/* The header stays at the top of the screen on every page. On a page that opens on a full-screen
+   photo, it lies on the photo in white, then turns into a white bar with black text when the photo
+   has scrolled away: a CSS animation driven by the scroll, no script. Browsers without it (Firefox
+   today) show the white bar from the start, above the photo. */
+@supports (animation-timeline: scroll()) {
+  body:has(.page > .cover) .site-header {
+    position: fixed; inset: 0 0 auto 0; background: transparent; color: #fff;
+    animation: header-solid linear both; animation-timeline: scroll(root);
+    animation-range: calc(100svh - 7rem) calc(100svh - 3rem); }
+  body:has(.page > .cover) .brand-logo {
+    filter: invert(1); animation: logo-dark linear both; animation-timeline: scroll(root);
+    animation-range: calc(100svh - 7rem) calc(100svh - 3rem); }
+}
+@keyframes header-solid { to { background: var(--color-paper); color: var(--color-ink); } }
+@keyframes logo-dark { to { filter: invert(0); } }
 
 /* 3. Page header (pages without a cover photo): title in small capitals, centred ---- */
 .page-header { max-width: 46rem; margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
@@ -329,6 +352,39 @@ html:has(body.home-slides) { scroll-snap-type: y proximity; }
   .home-slides .section .gallery:has(.slide-quarter) { grid-template-columns: repeat(2, 44vw); gap: 0.5rem; }
   .home-slides .slide-quarter { block-size: 28svh; }
 }
+
+/* 12b. Text of the home slides: Cormorant Garamond italic; lists marked with a stitch ---------- */
+.home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
+.home-slides .section-body > blockquote, .home-slides .page > .page-header .lead {
+  font-family: var(--font-slide); font-style: italic; font-weight: 500; letter-spacing: 0; }
+.home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
+.home-slides .section-body > blockquote { font-size: clamp(1.3rem, 1rem + 0.8vw, 2rem); line-height: 1.35; }
+.home-slides .section:not(:has(figure)) .section-body > p,
+.home-slides .section:not(:has(figure)) .section-body > ul,
+.home-slides .section:not(:has(figure)) .section-body > ol,
+.home-slides .section:not(:has(figure)) .section-body > blockquote { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.8rem); line-height: 1.3; }
+.home-slides .page > .page-header .lead { font-size: clamp(1.3rem, 1rem + 0.8vw, 2rem); line-height: 1.35; }
+/* the link of a slide ("Discover"): small capitals in the font of the site, always under the text */
+.home-slides .section-body > p.cta { order: 2; font-family: var(--font-text); font-style: normal; font-weight: 400; }
+/* list items separated by a short stitch, centred: red on light grounds, cream on olive and black */
+.home-slides .section-body > ul > li + li::before, .home-slides .section-body > ol > li + li::before {
+  content: ""; display: block; inline-size: 2.6rem; margin: 0.55em auto;
+  border-block-start: 2px dashed var(--stitch, var(--vivid)); }
+.home-slides .section:nth-of-type(3n+2), .home-slides .section:has(.slide-quarter),
+.home-slides .section:has(> .section-body > .slide-full) { --stitch: #F2EBDD; }
+.home-slides .section:not(:has(figure)) .section-body > ul > li + li { margin-block-start: 0; }
+
+/* 12c. Alignment: long text justified with hyphenation; short text centred on balanced lines ---- */
+.section-body > p, .section-body > ul > li, .section-body > ol > li, .product-story p, .place p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.home-slides .section-body > p, .home-slides .section-body > ul > li, .home-slides .section-body > ol > li, .cta {
+  text-align: center; hyphens: manual; -webkit-hyphens: manual; }
+@media (max-width: 29.99rem) {      /* a phone column is too narrow for justified text: aligned left */
+  .section-body > p, .section-body > ul > li, .section-body > ol > li, .product-story p, .place p { text-align: start; }
+  .home-slides .section-body > p, .home-slides .section-body > ul > li, .home-slides .section-body > ol > li { text-align: center; }
+}
+h1, h2, h3, .lead, .intro, .post p, figcaption,
+.home-slides .section-body > p, .home-slides .section-body > ul > li, .home-slides .section-body > ol > li { text-wrap: balance; }
 
 /* 13. Print -------------------------------------------------------------------------------- */
 @media print {
