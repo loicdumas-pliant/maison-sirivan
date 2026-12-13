@@ -106,6 +106,7 @@ a:hover { text-decoration-thickness: 2px; }
 .page:has(> .cover) { position: relative; display: block; max-width: none; padding: 0; }
 .page > .cover, .page > .cover-portrait { margin: 0; padding: 0; }
 .page > .cover img { inline-size: 100%; block-size: 100svh; max-height: none; object-fit: cover; object-position: 50% 25%; }
+.page > .cover .cover-video { object-position: 50% 25%; }
 .page > .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 20%),
               linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 35%, rgba(0,0,0,0) 60%); }
@@ -122,6 +123,7 @@ a:hover { text-decoration-thickness: 2px; }
   .page:has(> .cover-portrait) { display: block; max-width: none; padding: 0; }
   .page:has(> .cover-portrait) > .cover-portrait { margin: 0; }
   .page:has(> .cover-portrait) > .cover-portrait img { max-height: none; block-size: 100svh; object-position: 50% 0%; }
+  .page:has(> .cover-portrait) > .cover-portrait .cover-video { object-position: 50% 0%; }
   .page:has(> .cover-portrait) > .page-body { padding-inline: var(--gutter); }
 }
 
@@ -291,8 +293,15 @@ figcaption { font-size: 0.82rem; text-align: center; }
    Each "## title" section of the home page is one screen. The layout follows from the content:
    no photo = title and text on a coloured ground; one photo = photo on the whole screen, text on it;
    two photos in a row = "double" on a coloured ground; three or more = black and white collage. */
-html:has(body.home-slides) { scroll-snap-type: y proximity; }
-.home-slides .page > .cover, .home-slides .section, .home-slides .site-footer { scroll-snap-align: start; }
+/* Each move of the wheel or the finger lands exactly on the next slide, one slide at a time
+   (mandatory + stop). A slide taller than the screen can still be read to its end: the browser
+   scrolls inside it before snapping. Reduced motion: the softer "proximity" snapping. */
+html:has(body.home-slides) { scroll-snap-type: y mandatory; }
+.home-slides .page > .cover, .home-slides .section, .home-slides .site-footer { scroll-snap-align: start; scroll-snap-stop: always; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.home-slides) { scroll-snap-type: y proximity; }
+  .home-slides .page > .cover, .home-slides .section, .home-slides .site-footer { scroll-snap-stop: normal; }
+}
 .home-slides .page > .page-body { max-width: none; padding: 0; margin: 0; }
 .home-slides .intro { padding: clamp(2rem, 5vw, 4rem) var(--gutter); margin: 0 auto; }
 .home-slides .section {
