@@ -43,7 +43,7 @@ html { font-size: clamp(17px, 7px + 0.95vw, 22px); scroll-padding-block-start: v
 body { font-size: 1rem; letter-spacing: 0.005em; }
 
 /* small capitals, one style for every label of the site */
-.site-nav a, .lang a, .brand-tagline, .breadcrumb, .page-meta, .post-date, .product-kicker,
+.site-nav a, .lang a, .brand-tagline, .breadcrumb, .page-meta, .page-kicker, .post-date, .product-kicker,
 .product-label, .product-card-name, .product-card-designation, .product-card-price, .colour-name,
 .colour-fabric, .colour-order, .viewer-bar, .site-footer, .section h2, .page-header h1,
 .product-info h1, .product-designation, .product-price, .button, .cta a, .contact-card dt, .place-name {
@@ -122,6 +122,12 @@ a:hover { text-decoration-thickness: 2px; }
 /* on the photo, the path and the date stay readable (the default grey disappears on a photo) */
 .page:has(> .cover) > .page-header .breadcrumb, .page:has(> .cover) > .page-header .page-meta { color: rgba(255,255,255,.88); }
 .page:has(> .cover) > .page-header .breadcrumb [aria-current] { color: #fff; }
+/* article header: "Journal · date", then the title, then the lead, each a clear step apart */
+.page-kicker { margin: 0 0 1rem; color: var(--color-muted); }
+.page-kicker a { color: inherit; text-decoration: none; }
+.page-kicker a:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
+.page:has(> .cover) > .page-header .page-kicker { color: rgba(255,255,255,.88); }
+.page-article .page-header .lead { margin-block-start: 1.1rem; }
 /* "Discover ↓": invites to scroll down; the arrow moves gently (not with reduced motion) */
 .page:has(> .cover) > .page-header .scroll-cue {
   display: inline-flex; flex-direction: column; align-items: center; gap: 0.3rem;
@@ -175,12 +181,46 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .section:has(.product-grid) h2 { text-align: start; padding-inline: 0; margin-block-end: 0.9rem; }
 .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 0.6rem; margin: 0; padding: 0; }
 .product-grid > li::marker, .section-body ul.product-grid > li::marker { content: none; }
+.section:has(.tiles) { max-width: none; padding-block: 1.5rem 3rem; }
+.section-body ul.tiles { padding-inline-start: 0; }
+.tiles > li::marker, .section-body ul.tiles > li::marker { content: none; }
 .product-card { text-align: center; color: var(--color-ink); }
 .product-card figure { margin: 0 0 0.8rem; background: var(--color-grey); }
 .product-card img { aspect-ratio: 4 / 5; object-fit: cover; }
 .product-card:hover img { filter: none; opacity: 0.9; }
 .product-card-name { font-weight: 700; }
 .product-card-designation, .product-card-price { color: var(--color-ink); }
+.product-card-colours { display: block; color: var(--color-muted); font-size: 0.78rem; margin-block-start: 0.2rem; }
+/* catalogue index [[categories]]: a large tile per category, photos side by side, name below */
+.tiles { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(0.6rem, 1.5vw, 1.2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); max-width: var(--page-max); }
+.tile { margin: 0; }
+.tile > a { display: block; color: var(--color-ink); text-decoration: none; text-align: center; }
+.tile-photos { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 0.25rem; margin-block-end: 0.9rem; }
+.tile-photos-2 { --n: 2; } .tile-photos-3 { --n: 3; }
+.tile-photos figure { margin: 0; overflow: hidden; background: var(--color-grey); }
+.tile-photos img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.8s ease; }
+.tile > a:hover img { transform: scale(1.03); }
+.tile-name { display: block; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.tile-count { display: block; color: var(--color-muted); font-size: 0.8rem; margin-block-start: 0.2rem; }
+.tile > a:hover .tile-name { text-decoration: underline; text-decoration-color: var(--vivid); }
+/* every tile the same height: one or two photos are wider instead of taller */
+.tile-photos-1 img { aspect-ratio: 9 / 4; }
+.tile-photos-2 img { aspect-ratio: 9 / 8; }
+@media (max-width: 35.99rem) {
+  .tile-photos { --n: 2 !important; } .tile-photos figure:nth-child(n+3) { display: none; }
+  .tile-photos-1 { --n: 1 !important; } .tile-photos-1 img { aspect-ratio: 3 / 2; }
+  .tile-photos-2 img, .tile-photos-3 img { aspect-ratio: 3 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .tile-photos img { transition: none; } .tile > a:hover img { transform: none; } }
+/* category page: one tab per class, the current one underlined in red */
+.category-tabs ul { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; }
+.category-tabs li { margin: 0; }
+.category-tabs a { color: var(--color-muted); text-decoration: none; font-size: var(--caps); letter-spacing: 0.12em; text-transform: uppercase; padding-block: 0.3rem; border-block-end: 2px solid transparent; }
+.category-tabs a:hover { color: var(--color-ink); }
+.category-tabs a[aria-current] { color: var(--color-ink); border-block-end-color: var(--vivid); }
+.page-category .page-body { max-width: var(--page-max); }
+.related-note { text-align: center; max-width: 36rem; margin: -0.3rem auto 1.4rem; font-size: var(--text-s); }
 @media (max-width: 47.99rem) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 0.4rem; } }
 
 /* 7. Product page: photos stacked on the left, details fixed on the right ------------------ */
@@ -200,6 +240,11 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .swatches a { display: block; outline: 1px solid transparent; outline-offset: 2px; }
 .swatches a:hover { outline-color: var(--color-ink); }
 .swatches img { inline-size: 3.2rem; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+/* one page per colour (build 22): the colour shown is underlined in red, its name beside "Colours" */
+.swatches a[aria-current] { outline: 1px solid var(--color-ink); }
+.swatches a[aria-current]::after { content: ""; display: block; block-size: 2px; margin-block-start: 0.3rem; background: var(--vivid); }
+.swatch-name { display: block; padding: 0.4rem 0.6rem; font-size: 0.74rem; border: 1px solid var(--color-line-soft); }
+.product-colour { font-weight: 400; color: var(--color-muted); }
 .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.4rem; }
 .sizes li { box-shadow: inset 0 0 0 1px var(--color-line-soft); font-weight: 400; font-size: 0.8rem; padding: 0.65rem 0.2rem; margin: 0; }
 .sizes .size-out { color: #B5B5B5; }
@@ -255,14 +300,33 @@ figcaption { font-size: 0.82rem; text-align: center; }
 @media (max-width: 47.99rem) { .product-related .product-grid > li { flex-basis: calc(50% - 0.3rem); } }
 .product-related .product-card figure { background: #fff; }
 
-/* 8. Journal: list of articles in small capitals, centred ----------------------------------- */
-.posts { max-width: 44rem; margin-inline: auto; border-block-start: 1px solid var(--color-line-soft); }
-.post { padding-block: 2rem; text-align: center; }
-.post h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; }
+/* 8. Journal: a magazine. One card per article: photo, date, title, lead; the newest article
+   first and larger (photo beside the text on a wide screen), the others in a grid. The whole card
+   is a link (the title's link stretched over it). */
+.page-journal .page-body { max-width: 78rem; }
+.posts { max-width: none; margin: 0; padding: 0; border: 0; list-style: none; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.2rem, 2.5vw, 2.2rem); }
+.post { margin: 0; padding: 0; border: 0; text-align: start; }
+.post article { position: relative; display: flex; flex-direction: column; }
+.post-first { grid-column: 1 / -1; }
+.post-thumb { margin: 0 0 1.1rem; overflow: hidden; background: var(--color-line-soft); }
+.post-thumb img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.8s ease; }
+.post:hover .post-thumb img { transform: scale(1.03); }
+.post-date { color: var(--color-muted); margin: 0 0 0.5rem; }
+.post h2 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; }
 .post h2 a { text-decoration: none; }
-.post h2 a:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
-.post-date { color: var(--color-muted); margin-block: 0.5rem 0.7rem; }
-.post p:not(.post-date) { font-size: var(--text-s); line-height: 1.7; max-width: 34rem; margin-inline: auto; }
+.post h2 a::after { content: ""; position: absolute; inset: 0; }
+.post:hover h2 a, .post h2 a:focus-visible { text-decoration: underline; text-decoration-color: var(--vivid); }
+.post-lead { margin: 0.6rem 0 0; font-size: var(--text-s); line-height: 1.7; max-width: 34rem; }
+@media (min-width: 56rem) {
+  .post-first article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .post-first .post-thumb { margin: 0; }
+  .post-first .post-thumb img { aspect-ratio: 3 / 2; }
+  .post-first h2 { font-size: clamp(1.3rem, 0.9rem + 1vw, 2rem); line-height: 1.25; }
+  .post-first .post-lead { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .post-thumb img { transition: none; } .post:hover .post-thumb img { transform: none; } }
 .journal-empty { margin-inline: auto; text-align: center; }
 /* an article: a larger title, the text in one column */
 .page-article > .page-header h1 { font-size: clamp(1.3rem, 0.8rem + 1.6vw, 2.4rem); letter-spacing: 0.04em; line-height: 1.3; }

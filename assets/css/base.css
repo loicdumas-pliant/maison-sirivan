@@ -216,6 +216,11 @@ figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(-
 .post h2 a { text-decoration: none; }
 .post h2 a:hover { text-decoration: underline; }
 .post-date { margin-block: 0.4rem 0.8rem; font-size: var(--step--1); color: var(--color-muted); }
+.post-thumb { margin: 0 0 0.8rem; }
+.page-kicker { margin: 0 0 0.6rem; font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.page-kicker a { color: inherit; text-decoration: none; }
+.page-kicker a:hover { text-decoration: underline; }
+.post-thumb img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* 9. Footer --------------------------------------------------------------- */
 .site-footer { border-block-start: 1px solid var(--color-line); font-size: var(--step--1); color: var(--color-muted); }
@@ -359,3 +364,19 @@ figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(-
 .product-card-name { display: block; font-weight: 600; }
 .product-card-designation, .product-card-price { display: block; font-size: var(--step--1); color: var(--color-muted); }
 @media print { .product-actions, .colour-order { display: none; } }
+
+/* product colours (folio_site build 22): one small photo per colour, a link to its page */
+.swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.swatches img { inline-size: 3rem; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.swatches a[aria-current] { outline: 2px solid currentColor; outline-offset: 2px; }
+.swatch-name { display: block; padding: 0.3rem 0.5rem; border: 1px solid currentColor; }
+/* catalogue index and category pages (folio_site build 22) */
+.tiles { list-style: none; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.tile > a { display: block; text-decoration: none; color: inherit; }
+.tile-photos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.25rem; }
+.tile-photos figure { margin: 0; }
+.tile-photos img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.tile-name { display: block; font-weight: 700; margin-block-start: 0.5rem; }
+.tile-count, .product-card-colours { display: block; font-size: var(--step--1); color: var(--color-muted); }
+.category-tabs ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.category-tabs a[aria-current] { font-weight: 700; }
