@@ -300,6 +300,33 @@ figcaption { font-size: 0.82rem; text-align: center; }
 @media (max-width: 47.99rem) { .product-related .product-grid > li { flex-basis: calc(50% - 0.3rem); } }
 .product-related .product-card figure { background: #fff; }
 
+/* 7b. Looks (folio_site build 23): an outfit. Its page takes the layout of a product page (photos
+   on the left, title and text on the right, "Shop the look" in the grey band below); the looks are
+   shown as tall cards, three to a row, on the index and under "Seen in". */
+.looks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 0.6rem; }
+.looks > li::marker, .section-body ul.looks > li::marker { content: none; }
+.section-body ul.looks { padding-inline-start: 0; }
+.look-card { display: block; text-align: center; color: var(--color-ink); text-decoration: none; }
+.look-card figure { margin: 0 0 0.9rem; background: var(--color-grey); overflow: hidden; }
+.look-card img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.8s ease; }
+.look-card:hover img { transform: scale(1.03); }
+.look-card-name { display: block; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.look-card-count { display: block; margin-block-start: 0.3rem; font-size: var(--text-s); color: var(--color-muted); }
+.page-looks .page-body { max-width: var(--page-max); }
+.product-looks .looks { max-width: var(--page-max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; }
+.product-looks .looks > li { flex: 0 1 calc(25% - 0.5rem); }
+.product-looks .look-card figure { background: #fff; }
+.look-info .page-kicker { text-align: start; margin: 0 0 0.6rem; }
+.look-text { font-size: 1rem; line-height: 1.8; }
+.look-text h2 { font-size: var(--caps); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin-block: 1.6rem 0.5rem; }
+.look-jump a { text-decoration: none; border-block-end: 1px solid var(--vivid); letter-spacing: var(--tracking-caps); text-transform: uppercase; font-size: var(--text-s); }
+.pieces { margin-block: 2rem; }
+@media (max-width: 47.99rem) {
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 0.4rem; }
+  .product-looks .looks > li { flex-basis: calc(50% - 0.3rem); }
+}
+@media (prefers-reduced-motion: reduce) { .look-card img { transition: none; } .look-card:hover img { transform: none; } }
+
 /* 8. Journal: a magazine. One card per article: photo, date, title, lead; the newest article
    first and larger (photo beside the text on a wide screen), the others in a grid. The whole card
    is a link (the title's link stretched over it). */
