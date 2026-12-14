@@ -183,6 +183,13 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .product-grid > li::marker, .section-body ul.product-grid > li::marker { content: none; }
 .section:has(.tiles) { max-width: none; padding-block: 1.5rem 3rem; }
 .section-body ul.tiles { padding-inline-start: 0; }
+/* a grid of tiles, looks or pieces written before the first ## heading (in the introduction, which is
+   narrow): it takes the width of the page, centred on the text */
+.intro > .tiles, .intro > .looks, .intro > .product-grid {
+  --grid-w: min(var(--page-max), calc(100vw - 2 * var(--gutter)));
+  width: var(--grid-w); margin-inline: calc(50% - var(--grid-w) / 2); margin-block: clamp(2rem, 5vw, 3.5rem);
+  padding: 0; text-align: center; }
+.intro > .tiles > li::marker, .intro > .looks > li::marker, .intro > .product-grid > li::marker { content: none; }
 .tiles > li::marker, .section-body ul.tiles > li::marker { content: none; }
 .product-card { text-align: center; color: var(--color-ink); }
 .product-card figure { margin: 0 0 0.8rem; background: var(--color-grey); }
