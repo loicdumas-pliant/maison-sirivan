@@ -139,9 +139,11 @@ main:focus { outline: none; }
 .cover-portrait img { max-height: none; }
 /* cover video (folio_site build 21): over the photo, same box, same framing; the photo is shown
    while it loads, for reduced motion and in print */
+.scroll-cue { display: none; }          /* "Discover ↓" under a cover: shown by full-screen themes */
 .cover-media { display: block; position: relative; }
 .cover-video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
-@media (prefers-reduced-motion: reduce) { .cover-video { display: none; } }
+.cover-video-only .cover-video { position: static; display: block; block-size: 80vh; }
+@media (prefers-reduced-motion: reduce) { .cover-media .cover-video { display: none; } }
 @media print { .cover-video { display: none; } }
 .cover-portrait { padding-inline: var(--gutter); }
 @media (min-width: 60rem) {

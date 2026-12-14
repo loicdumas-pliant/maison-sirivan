@@ -107,6 +107,7 @@ a:hover { text-decoration-thickness: 2px; }
 .page > .cover, .page > .cover-portrait { margin: 0; padding: 0; }
 .page > .cover img { inline-size: 100%; block-size: 100svh; max-height: none; object-fit: cover; object-position: 50% 25%; }
 .page > .cover .cover-video { object-position: 50% 25%; }
+.page > .cover-video-only .cover-video { block-size: 100svh; }
 .page > .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 20%),
               linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 35%, rgba(0,0,0,0) 60%); }
@@ -118,6 +119,19 @@ a:hover { text-decoration-thickness: 2px; }
 .page:has(> .cover) > .page-header .lead { color: #fff; font-size: clamp(1rem, 0.8rem + 0.4vw, 1.25rem); }
 .page:has(> .cover) > .page-header h1 { font-size: clamp(1.2rem, 0.7rem + 1.6vw, 2.6rem); letter-spacing: 0.05em; line-height: 1.15; }
 .page:has(> .cover) > .page-header a { color: #fff; }
+/* on the photo, the path and the date stay readable (the default grey disappears on a photo) */
+.page:has(> .cover) > .page-header .breadcrumb, .page:has(> .cover) > .page-header .page-meta { color: rgba(255,255,255,.88); }
+.page:has(> .cover) > .page-header .breadcrumb [aria-current] { color: #fff; }
+/* "Discover ↓": invites to scroll down; the arrow moves gently (not with reduced motion) */
+.page:has(> .cover) > .page-header .scroll-cue {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  margin-block-start: clamp(1.2rem, 4svh, 2.6rem); color: #fff; text-decoration: none;
+  font-size: var(--caps); letter-spacing: 0.14em; text-transform: uppercase; }
+.page:has(> .cover) > .page-header .scroll-cue:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
+.scroll-cue span { font-size: 1.35em; line-height: 1; animation: cue-nudge 2.4s ease-in-out infinite; }
+@keyframes cue-nudge { 0%, 100% { transform: translateY(0); opacity: 0.75; } 50% { transform: translateY(0.4em); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
 @media (min-width: 60rem) {          /* base.css puts a portrait cover beside the title: not here;
                                         an upright photo is cut at the bottom only (heads kept) */
   .page:has(> .cover-portrait) { display: block; max-width: none; padding: 0; }
@@ -416,6 +430,7 @@ h1, h2, h3, .lead, .intro, .post p, figcaption,
 
 /* 13. Print -------------------------------------------------------------------------------- */
 @media print {
+  .scroll-cue { display: none !important; }
   .site-header, body:has(.page > .cover) .site-header { position: static; color: #000; }
   .brand-logo, body:has(.page > .cover) .brand-logo { filter: none; }
   .page > .cover img { block-size: auto; max-height: 10cm; }
