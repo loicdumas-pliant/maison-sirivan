@@ -71,11 +71,14 @@ a:hover { text-decoration-thickness: 2px; }
   .site-header-inner { flex-direction: column; align-items: stretch; gap: 0.4rem; padding-block: 0.7rem 0.5rem; }
   .brand { position: static; translate: none; align-self: center; }
   .brand-logo { block-size: 1.45rem; }
+  .site-nav { min-inline-size: 0; }      /* the menu never makes the page wider than the screen */
   .site-nav ul { flex-wrap: nowrap; justify-content: center; gap: 0 1rem; overflow-x: auto; }
   .site-nav a { font-size: 0.74rem; white-space: nowrap; }
   .site-nav li:nth-child(2) { margin-inline-end: 0; }
   .lang { position: absolute; inset-inline-end: var(--gutter); inset-block-start: 0.6rem; margin: 0; }
 }
+/* phones narrower than 390 px (most Android phones are 360): the menu takes two lines */
+@media (max-width: 22.8rem) { .site-nav ul { flex-wrap: wrap; row-gap: 0.1rem; } }
 /* on a page that opens on a full-screen photo, the header lies on it, in white */
 /* The header stays at the top of the screen on every page. On a page that opens on a full-screen
    photo, it lies on the photo in white, then turns into a white bar with black text when the photo
@@ -254,7 +257,7 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .product-colour { font-weight: 400; color: var(--color-muted); }
 .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.4rem; }
 .sizes li { box-shadow: inset 0 0 0 1px var(--color-line-soft); font-weight: 400; font-size: 0.8rem; padding: 0.65rem 0.2rem; margin: 0; }
-.sizes .size-out { color: #B5B5B5; }
+.sizes .size-out { color: #767676; }   /* 4.5:1 on white; crossed out, so it still reads as unavailable */
 .sizes-choice li { padding: 0; }
 .sizes-choice label { padding: 0.65rem 0.2rem; text-align: center; }
 .sizes-choice li:hover { box-shadow: inset 0 0 0 1px var(--color-ink); }
@@ -292,6 +295,10 @@ figcaption { font-size: 0.82rem; text-align: center; }
   .product-gallery > figure, .product-thumbs li { flex: 0 0 100%; scroll-snap-align: start; }
   .product-thumbs { display: contents; }
   .product-info { padding: 1.4rem var(--gutter) 0; }
+  /* one dot per photo (folio_site build 33): there are more photos to slide; the dot of the photo shown is filled */
+  .gallery-dots { display: flex; justify-content: center; gap: 0.45rem; margin: 0.7rem 0 0; }
+  .gallery-dots span { inline-size: 0.42rem; block-size: 0.42rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .gallery-dots span.on { background: var(--color-ink); }
 }
 /* sections under the product: colours, story, you may also like */
 .product-section { margin: 0; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0; border: 0; }
@@ -327,6 +334,8 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .look-card:hover img { transform: scale(1.03); }
 .look-card-name { display: block; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 .look-card-count { display: block; margin-block-start: 0.3rem; font-size: var(--text-s); color: var(--color-muted); }
+.look-card-kicker { display: block; margin-block-end: 0.35rem; font-size: var(--caps); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+.more-looks .looks { max-width: var(--page-max); margin: 0 auto; }
 .page-looks .page-body { max-width: var(--page-max); }
 .product-looks .looks { max-width: var(--page-max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; }
 .product-looks .looks > li { flex: 0 1 calc(25% - 0.5rem); }
