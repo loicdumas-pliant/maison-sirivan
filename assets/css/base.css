@@ -144,6 +144,21 @@ main:focus { outline: none; }
 .cover-video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .cover-video-only .cover-video { position: static; display: block; block-size: 80vh; }
 @media (prefers-reduced-motion: reduce) { .cover-media .cover-video { display: none; } }
+/* button over a cover video (folio_site build 36): a ring that turns while the video loads, then
+   pause (two bars) or play (a triangle) */
+.video-toggle { position: absolute; inset-inline-end: 1rem; inset-block-end: 1rem; z-index: 3;
+  inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.video-toggle[hidden] { display: none; }
+.video-toggle:hover { background: rgba(0, 0, 0, 0.7); }
+.video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.video-toggle::before { content: ""; display: block; box-sizing: border-box; }
+.video-toggle[data-state="loading"]::before { inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35); border-block-start-color: #fff; animation: video-spin 0.9s linear infinite; }
+.video-toggle[data-state="playing"]::before { inline-size: 0.85rem; block-size: 0.95rem; border-inline: 3px solid #fff; }
+.video-toggle[data-state="paused"]::before { inline-size: 0; block-size: 0; margin-inline-start: 0.2rem;
+  border-block: 0.5rem solid transparent; border-inline-start: 0.8rem solid #fff; }
+@keyframes video-spin { to { transform: rotate(360deg); } }
 @media print { .cover-video { display: none; } }
 .cover-portrait { padding-inline: var(--gutter); }
 @media (min-width: 60rem) {
