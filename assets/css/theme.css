@@ -426,6 +426,11 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
 .copyright { color: var(--color-muted); }
+.site-footer-inner > div:first-child { flex: 2 1 24rem; }
+.footer-contact { flex: 1 1 16rem; }
+.footer-contact a { text-decoration: none; }
+.footer-contact a:hover { text-decoration: underline; text-decoration-color: var(--vivid); }
+.footer-reply, .contact-reply { color: var(--color-muted); }
 
 /* 12. Home page in full-screen slides (site.json "home_slides": true) -------------------------
    Each "## title" section of the home page is one screen. The layout follows from the content:

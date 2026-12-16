@@ -242,6 +242,20 @@ figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(-
 .site-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); padding-block: var(--space-l); }
 .footer-links a { color: var(--color-ink); }
 .copyright { margin-block-start: var(--space-s); }
+/* contact block (build 37): business -> footer_contact in the settings form */
+.footer-contact { font-style: normal; }
+.footer-contact p { margin: 0 0 0.4rem; }
+.footer-contact a { color: var(--color-ink); }
+/* opening status (build 37), written by a script at the time of the shop; hidden without it */
+.open-status { display: block; }
+.open-status[hidden] { display: none; }
+.open-status::before { content: ""; display: inline-block; inline-size: 0.5em; block-size: 0.5em; border-radius: 50%; margin-inline-end: 0.45em; vertical-align: 0.1em; background: currentColor; opacity: 0.5; }
+.open-status.is-open::before { background: #1b7f3b; opacity: 1; }
+.footer-contact .open-status { margin-block-end: 0.4rem; }
+/* row of buttons at the top of the visit page (business -> contact_actions) */
+.contact-actions { margin-block-start: var(--space-s); }
+.contact-actions .open-status { font-weight: 600; }
+.contact-reply { color: var(--color-muted); margin-block: 0.3rem 0; }
 
 /* 10. Khmer (W3C, Khmer Layout Requirements) ---------------------------------
    - no spaces between words: line breaking relies on a dictionary
