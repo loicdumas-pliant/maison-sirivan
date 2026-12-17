@@ -149,6 +149,15 @@ a:hover { text-decoration-thickness: 2px; }
   .page:has(> .cover-portrait) > .cover-portrait .cover-video { object-position: 50% 0%; }
   .page:has(> .cover-portrait) > .page-body { padding-inline: var(--gutter); }
 }
+@media (min-width: 60rem) and (min-aspect-ratio: 1/1) {
+  /* build 38: on a wide screen a portrait cover is shown whole, on dark bands, instead of keeping
+     only its top; with a Storga cover_focus it fills the screen again, cut at that place */
+  .page:has(> .cover-portrait) > .cover-portrait { background: #161616; }
+  .page:has(> .cover-portrait) > .cover-portrait img,
+  .page:has(> .cover-portrait) > .cover-portrait .cover-video { object-fit: contain; object-position: 50% 50%; }
+  .page:has(> .cover-portrait) > .cover-portrait[class*="focus-"] img,
+  .page:has(> .cover-portrait) > .cover-portrait[class*="focus-"] .cover-video { object-fit: cover; }
+}
 
 /* 5. Text pages (story, visit, article): one centred column, sections one under the other -- */
 .page-body { max-width: var(--page-max); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); counter-reset: none; }
@@ -201,6 +210,18 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .product-card-name { font-weight: 700; }
 .product-card-designation, .product-card-price { color: var(--color-ink); }
 .product-card-colours { display: block; color: var(--color-muted); font-size: 0.78rem; margin-block-start: 0.2rem; }
+/* colours of a product on its card (folio_site build 38): small round photos after the price */
+.product-card .product-card-dots { display: inline-flex; align-items: center; margin-inline-start: 0.6em; vertical-align: -2px; }
+.product-card .product-card-dots > span:first-child { display: inline-flex; align-items: center; }
+.product-card .product-card-dots img { inline-size: 13px; block-size: 13px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 60%;
+  box-shadow: 0 0 0 1.5px var(--color-paper), 0 0 0 2.2px rgba(0, 0, 0, 0.28); margin-inline-start: -3px; filter: none; opacity: 1; }
+.product-card .product-card-dots img:first-child { margin-inline-start: 0; }
+.product-card .product-card-dots .more { font-size: 0.75em; margin-inline-start: 4px; color: var(--color-muted); }
+/* the photo of another colour under the pointer (computer only) */
+.product-card figure { position: relative; }
+.product-card .product-card-alt, .product-card:hover .product-card-alt { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; aspect-ratio: auto; object-fit: cover; opacity: 0; transition: opacity 0.35s ease; }
+@media (hover: hover) { .product-card:hover .product-card-alt { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .product-card .product-card-alt { transition: none; } }
 /* catalogue index [[categories]]: a large tile per category, photos side by side, name below */
 .tiles { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(0.6rem, 1.5vw, 1.2rem);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); max-width: var(--page-max); }
@@ -294,6 +315,11 @@ figcaption { font-size: 0.82rem; text-align: center; }
   .product-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .product-gallery > figure, .product-thumbs li { flex: 0 0 100%; scroll-snap-align: start; }
   .product-thumbs { display: contents; }
+  /* several photos (build 38): the next one shows at the edge, the gallery leaves room to scroll the
+     page, and a sideways swipe at the end does not go back in the browser */
+  .product-gallery:has(.product-thumbs) { gap: 6px; padding-inline-end: var(--gutter); overscroll-behavior-x: contain; }
+  .product-gallery:has(.product-thumbs) > figure, .product-gallery:has(.product-thumbs) .product-thumbs li { flex: 0 0 84%; }
+  .product-gallery:has(.product-thumbs) img { max-block-size: 62svh; inline-size: 100%; object-fit: cover; }
   .product-info { padding: 1.4rem var(--gutter) 0; }
   /* one dot per photo (folio_site build 33): there are more photos to slide; the dot of the photo shown is filled */
   .gallery-dots { display: flex; justify-content: center; gap: 0.45rem; margin: 0.7rem 0 0; }
@@ -567,3 +593,7 @@ h1, h2, h3, .lead, .intro, .post p, figcaption,
   .home-slides .section { min-block-size: 0; break-inside: avoid; }
   .product-gallery { display: block; }
 }
+/* Storga cover_focus (folio_site build 38): the part of the cover photo that stays when it is cut */
+.page > .cover.focus-top img, .page > .cover.focus-top .cover-video { object-position: 50% 0%; }
+.page > .cover.focus-center img, .page > .cover.focus-center .cover-video { object-position: 50% 50%; }
+.page > .cover.focus-bottom img, .page > .cover.focus-bottom .cover-video { object-position: 50% 100%; }
