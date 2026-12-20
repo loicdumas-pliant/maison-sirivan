@@ -462,3 +462,83 @@ figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(-
 .page > .cover.focus-top img, .page > .cover.focus-top .cover-video { object-position: 50% 0%; }
 .page > .cover.focus-center img, .page > .cover.focus-center .cover-video { object-position: 50% 50%; }
 .page > .cover.focus-bottom img, .page > .cover.focus-bottom .cover-video { object-position: 50% 100%; }
+
+/* Selection (folio_site build 40): pieces kept in the browser by base.js, sent in one message ---- */
+.selection-link { position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 44px; min-block-size: 44px; color: inherit; text-decoration: none; }
+.selection-link[hidden] { display: none; }
+.selection-link svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.selection-count { font-size: 0.7rem; font-weight: 600; }
+.selection-link .selection-count { position: absolute; inset-block-start: 4px; inset-inline-end: 2px; min-inline-size: 1.05rem;
+  block-size: 1.05rem; padding-inline: 0.2rem; border-radius: 0.55rem; background: var(--color-ink); color: var(--color-paper);
+  line-height: 1.05rem; text-align: center; }
+.selection-add-wrap { margin-block: var(--space-s) 0.25rem; }
+.selection-add-wrap[hidden] { display: none; }
+.selection-added { min-block-size: 1.5em; margin: 0 0 var(--space-s); font-size: var(--step--1); }
+.selection-see { margin-inline-start: 0.4em; }
+.selection { max-inline-size: 42rem; padding-block-end: var(--space-xl); }
+.selection-list { list-style: none; padding: 0; margin: 0; }
+.selection-item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-s); padding-block: var(--space-s);
+  border-block-end: 1px solid var(--color-line); }
+.selection-item-no-photo { grid-template-columns: minmax(0, 1fr); }
+.selection-item img { inline-size: 84px; block-size: 112px; object-fit: cover; }
+.selection-item-name { font-weight: 600; text-decoration: none; color: var(--color-ink); }
+.selection-item-details, .selection-item-price { margin: 0.25rem 0 0; font-size: var(--step--1); }
+.selection-item-details { color: var(--color-muted); }
+.selection-remove { margin-block-start: 0.4rem; min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--color-muted);
+  font: inherit; font-size: var(--step--1); text-decoration: underline; cursor: pointer; }
+.selection-total { padding-block: var(--space-s); font-weight: 600; }
+.selection-empty[hidden], .selection-total[hidden], .selection-actions[hidden] { display: none; }
+.selection-note { font-size: var(--step--1); color: var(--color-muted); }
+.selection .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 0.6rem 1.1rem;
+  border: 0; background: var(--color-ink); color: var(--color-paper); font: inherit; text-decoration: none; cursor: pointer; }
+.selection .button-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.selection-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media print { .selection-link, .selection-add-wrap, .selection-added, .selection-remove, .selection-actions { display: none; } }
+
+/* Phone menu (folio_site build 40): shown by base.js under 48rem; the menu of a computer does not change */
+.menu-toggle, .menu-toggle[hidden], .menu-panel[hidden] { display: none; }
+@media (max-width: 47.99rem) {
+  .js .menu-toggle { display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px;
+    padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .js .site-header .site-nav, .js .site-header .lang { display: none; }
+  .menu-bars, .menu-bars::before, .menu-bars::after { display: block; inline-size: 22px; block-size: 1.5px; background: currentColor; }
+  .menu-bars { position: relative; }
+  .menu-bars::before, .menu-bars::after { content: ""; position: absolute; inset-inline-start: 0; }
+  .menu-bars::before { inset-block-start: -7px; }
+  .menu-bars::after { inset-block-start: 7px; }
+  .menu-panel { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0.75rem var(--gutter) var(--space-l); background: var(--color-paper); color: var(--color-ink); }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+}
+.menu-panel-top { display: flex; justify-content: flex-end; min-block-size: 44px; margin-block-end: var(--space-m); }
+.menu-close { position: relative; inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.menu-close::before, .menu-close::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 11px;
+  inline-size: 22px; block-size: 1.5px; background: currentColor; rotate: 45deg; }
+.menu-close::after { rotate: -45deg; }
+.menu-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-l1 > li { border-block-end: 1px solid var(--color-line); }
+.menu-l1 > li > a, .menu-more { display: flex; justify-content: space-between; align-items: center; inline-size: 100%; min-block-size: 44px;
+  padding: 0.9rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.15rem; letter-spacing: 0.06em;
+  text-transform: uppercase; text-align: start; text-decoration: none; cursor: pointer; }
+.menu-more::after { content: "›"; color: var(--color-muted); }
+.menu-l1 a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
+.menu-sub { position: fixed; inset: 0; z-index: 101; overflow-y: auto; padding: 0.75rem var(--gutter) var(--space-l); background: var(--color-paper); }
+.menu-sub[hidden] { display: none; }
+.menu-back { min-block-size: 44px; margin-block-end: var(--space-s); padding: 0; border: 0; background: none; color: var(--color-muted);
+  font: inherit; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.menu-back::before { content: "‹ "; }
+.menu-sub a { display: block; padding-block: 0.7rem; color: inherit; font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none; border-block-end: 1px solid var(--color-line); }
+.menu-selection { margin-block: var(--space-m) 0; }
+.menu-selection[hidden] { display: none; }
+.menu-selection a { color: inherit; text-transform: uppercase; letter-spacing: 0.06em; }
+.menu-panel .lang { margin-block: var(--space-m) 0; }
+.menu-panel .footer-contact { margin-block-start: auto; padding-block-start: var(--space-l); font-size: var(--step--1); }
+
+/* Video in the text of a page (folio_site build 40): [[video NAME img:label | caption]] */
+.video-band { position: relative; margin: var(--space-l) 0; }
+.video-band .cover-media { overflow: hidden; }
+.video-band img, .video-band .cover-video { display: block; inline-size: 100%; block-size: min(80svh, 56rem); object-fit: cover; }
+.video-band-only .cover-video { position: static; }
+.video-band figcaption { margin-block-start: 0.5rem; font-size: var(--step--1); color: var(--color-muted); }

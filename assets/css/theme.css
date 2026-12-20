@@ -77,6 +77,15 @@ a:hover { text-decoration-thickness: 2px; }
   .site-nav li:nth-child(2) { margin-inline-end: 0; }
   .lang { position: absolute; inset-inline-end: var(--gutter); inset-block-start: 0.6rem; margin: 0; }
 }
+/* phone menu (folio_site build 40, base.js): the button on the left, the logo in the middle, the
+   selection on the right; the menu and the languages go into the panel */
+@media (max-width: 47.99rem) {
+  .js .site-header-inner { flex-direction: row; align-items: center; justify-content: space-between; min-block-size: 3.5rem; padding-block: 0.35rem; }
+  .js .brand { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; }
+  .js .selection-link { margin-inline-start: auto; }
+  .menu-l1 > li > a, .menu-more, .menu-sub a, .menu-back { font-family: var(--font-display, inherit); }
+}
+.selection-link { margin-inline-start: 1rem; }
 /* phones narrower than 390 px (most Android phones are 360): the menu takes two lines */
 @media (max-width: 22.8rem) { .site-nav ul { flex-wrap: wrap; row-gap: 0.1rem; } }
 /* on a page that opens on a full-screen photo, the header lies on it, in white */
@@ -315,10 +324,10 @@ figcaption { font-size: 0.82rem; text-align: center; }
   .product-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .product-gallery > figure, .product-thumbs li { flex: 0 0 100%; scroll-snap-align: start; }
   .product-thumbs { display: contents; }
-  /* several photos (build 38): the next one shows at the edge, the gallery leaves room to scroll the
-     page, and a sideways swipe at the end does not go back in the browser */
-  .product-gallery:has(.product-thumbs) { gap: 6px; padding-inline-end: var(--gutter); overscroll-behavior-x: contain; }
-  .product-gallery:has(.product-thumbs) > figure, .product-gallery:has(.product-thumbs) .product-thumbs li { flex: 0 0 84%; }
+  /* several photos (build 38): a photo takes the whole width (build 40: no more edge of the next
+     photo, the lower height leaves room to scroll the page and the dots say there are more), and a
+     sideways swipe at the end does not go back in the browser */
+  .product-gallery:has(.product-thumbs) { overscroll-behavior-x: contain; }
   .product-gallery:has(.product-thumbs) img { max-block-size: 62svh; inline-size: 100%; object-fit: cover; }
   .product-info { padding: 1.4rem var(--gutter) 0; }
   /* one dot per photo (folio_site build 33): there are more photos to slide; the dot of the photo shown is filled */
@@ -472,6 +481,15 @@ html:has(body.home-slides) { scroll-snap-type: y mandatory; }
   .home-slides .page > .cover, .home-slides .section, .home-slides .site-footer { scroll-snap-stop: normal; }
 }
 .home-slides .page > .page-body { max-width: none; padding: 0; margin: 0; }
+/* settings "home_stack" (folio_site build 40): on a phone, each slide stays stuck while the next one
+   slides over it (base.js gives --stick to a slide taller than the screen, so that it is read to its
+   end first). No snapping then: the movement is the visitor's. A computer does not change. */
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  html:has(body.home-stack) { scroll-snap-type: none; }
+  .home-stack .page > .cover, .home-stack .page-body > .section { position: sticky; inset-block-start: var(--stick, 0px); }
+  .home-stack .page-body > .section { box-shadow: 0 -0.75rem 1.5rem rgba(0, 0, 0, 0.18); }
+  .home-stack .site-footer { position: relative; z-index: 1; }
+}
 .home-slides .intro { padding: clamp(2rem, 5vw, 4rem) var(--gutter); margin: 0 auto; }
 .home-slides .section {
   position: relative; isolation: isolate; overflow: hidden; max-width: none;
