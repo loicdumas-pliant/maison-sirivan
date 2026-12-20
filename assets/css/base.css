@@ -68,7 +68,7 @@ p + p, p + ul, p + ol, ul + p, ol + p { margin-block-start: 1em; }
 ul, ol { padding-inline-start: 1.25em; }
 /* space between the items of a list of the text only; a list with a class is a layout (photo grids,
    cards, menus): a margin there shifted every second photo down (build 42) */
-:is(ul, ol):not([class]) > li + li { margin-block-start: 0.35em; }
+:where(ul, ol):where(:not([class])) > li + li { margin-block-start: 0.35em; }   /* :where: no added weight, so the rules of the menus (.site-nav li + li…) still win */
 strong { font-weight: 600; }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
