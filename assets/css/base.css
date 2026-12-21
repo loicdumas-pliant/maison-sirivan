@@ -549,3 +549,18 @@ figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(-
    (photographer, place, date), links clickable; discreet, under the photo */
 .viewer-caption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(--color-muted); text-align: center; }
 .viewer-caption a { color: inherit; }
+
+/* Tables of the text (folio_site build 43): a Storga table; header row and first column in bold;
+   on a narrow screen the table scrolls sideways inside its frame (the page itself never does) */
+.table-wrap { max-inline-size: 100%; overflow-x: auto; margin-block: var(--space-m); -webkit-overflow-scrolling: touch; }
+.table-wrap:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.table-wrap table { border-collapse: collapse; min-inline-size: 100%; font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { padding: 0.55rem 0.8rem; border-block-end: 1px solid var(--color-line); text-align: center; white-space: nowrap; }
+.table-wrap thead th { border-block-end: 2px solid var(--color-ink); font-weight: 600; }
+.table-wrap tbody th { text-align: start; font-weight: 600; }
+/* the first column stays in view while the table scrolls sideways */
+.table-wrap tr > :first-child { position: sticky; inset-inline-start: 0; background: var(--color-paper); }
+.table-wrap td:empty::after { content: "–"; color: var(--color-muted); }
+/* a cell coloured in Storga: highlighted, never by colour alone (bold too) */
+.table-wrap td.highlight { font-weight: 700; background: color-mix(in srgb, var(--color-accent) 12%, var(--color-paper)); }
+@media print { .table-wrap { overflow: visible; } }
