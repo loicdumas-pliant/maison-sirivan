@@ -256,6 +256,11 @@ figcaption { font-size: 0.82rem; text-align: center; }
   .tile-photos-1 { --n: 1 !important; } .tile-photos-1 img { aspect-ratio: 3 / 2; }
   .tile-photos-2 img, .tile-photos-3 img { aspect-ratio: 3 / 4; }
 }
+/* one feature photo per category (settings catalog_tile_photos = 1, build 47): upright, as a
+   product card, on every screen */
+.tiles-feature { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.tiles-feature .tile-photos-1 img { aspect-ratio: 4 / 5; }
+@media (max-width: 35.99rem) { .tiles-feature .tile-photos-1 img { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) { .tile-photos img { transition: none; } .tile > a:hover img { transform: none; } }
 /* category page: one tab per class, the current one underlined in red */
 .category-tabs ul { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; }
