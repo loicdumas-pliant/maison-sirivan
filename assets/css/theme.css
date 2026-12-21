@@ -2,23 +2,32 @@
    theme.css — theme "mode" (fashion-site layout)
    Structure of the big fashion houses' sites: white pages, photos edge to edge, very little text
    on the photos, small capitals for every label, one black button, links underlined in red.
-   Fonts of the system (Helvetica Neue / Helvetica / Arial): no font file to download.
+   Fonts (21 Dec. 2026): Jost for the interface and the small capitals, Newsreader for the text.
    Works on base.css; the home page in full-screen slides needs site.json "home_slides": true and
    the swatches and "You may also like" of the product pages "product_extras": true (Folio build 20).
    ========================================================================== */
 
-/* 0. Fonts (OFL, fonts/LICENSES.txt): Inter 400 and 700 for the site, Inter 300 for the text of the
-   home slides (Cormorant Garamond italic until 20 Dec. 2026: its file stays, no longer loaded) --- */
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 300; font-display: swap;
-  src: url("../fonts/inter-latin-300-normal.woff2") format("woff2"); }
+/* 0. Fonts (OFL, fonts/LICENSES.txt), 21 Dec. 2026: Jost (geometric, in the line of Futura) for the
+   menus, labels, titles and buttons; Newsreader (a serif drawn for reading on screens) for the
+   text. Jost 500 also serves the weights 600 and 700 of the theme (declared range: the browser
+   takes it as is, no fake bold), Newsreader 400 the weights 300 to 500. Inter (until 21 Dec.) and
+   Cormorant Garamond (until 20 Dec.) are no longer loaded; their files stay in fonts/.
+   The two main files are marked preload: Folio preloads them in every page (folio_site build 49). */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/jost-latin-400-normal.woff2") format("woff2"); }   /* preload */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: url("../fonts/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 500; font-display: swap;
+  src: url("../fonts/newsreader-latin-400-normal.woff2") format("woff2"); }   /* preload */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 600 800; font-display: swap;
+  src: url("../fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 300 500; font-display: swap;
+  src: url("../fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
 
 /* 1. Variables -------------------------------------------------------------- */
 :root {
-  --font-text: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;     /* interface, small capitals */
+  --font-read: "Newsreader", Georgia, "Times New Roman", serif;          /* text to read */
   --font-display: var(--font-text);
   --font-mono: var(--font-text);
   --color-ink: #111111;
@@ -29,10 +38,10 @@
   --color-accent: #111111;
   --color-grey: #F2F2F2;         /* grounds of the photo cards and of the footer */
   --vivid: #D6202A;              /* red lacquer: underline of the links, hover of the button */
-  --font-slide: "Inter", "Helvetica Neue", Arial, sans-serif;   /* text of the home slides (Light 300) */
+  --font-slide: var(--font-read);  /* text of the home slides */
   --caps: 0.86rem;               /* small capitals: menus, labels, titles of sections */
   --text-s: 0.95rem;             /* text in small type (under a title, product details) */
-  --tracking-caps: 0.07em;
+  --tracking-caps: 0.11em;
   --page-max: 84rem;
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.2rem);
   --header-h: 4.2rem;
@@ -197,6 +206,20 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .cta { margin-block-start: 1.4rem; text-align: center; }
 .cta a { text-decoration: none; border-block-end: 2px solid var(--vivid); padding-block-end: 2px; }
 .cta a:hover { border-block-end-color: var(--color-ink); }
+/* side by side columns [[columns …]] (build 48): a keyword in small capitals over a short text,
+   under the red stitch of the home page; one under the other on a phone */
+.columns { list-style: none; padding: 0; margin-block: clamp(2rem, 5vw, 3.5rem);
+  /* wider than the text column of the section, centred on it, as the galleries */
+  --cols-w: min(60rem, calc(100vw - 2 * var(--gutter))); inline-size: var(--cols-w); margin-inline: calc(50% - var(--cols-w) / 2);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem 3rem; text-align: center; }
+.section-body ul.columns { padding-inline-start: 0; }
+.columns > li { margin: 0; padding-block-start: 1.1rem; border-block-start: 2px dashed var(--vivid); }
+.columns > li::marker, .section-body ul.columns > li::marker { content: none; }
+.section-body > ul.columns > li { text-align: center; hyphens: manual; -webkit-hyphens: manual; }
+.section-body ul.columns > li + li { margin-block-start: 0; }
+.column-key { display: block; margin-block-end: 0.5rem; font-family: var(--font-text); font-size: var(--caps);
+  font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.columns p { margin: 0; text-align: center !important; hyphens: manual; }
 /* key figures [[figures …]] */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; list-style: none; padding: 0; text-align: center; }
 
@@ -207,6 +230,9 @@ figcaption { font-size: 0.82rem; text-align: center; }
 .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 0.6rem; margin: 0; padding: 0; }
 .product-grid > li::marker, .section-body ul.product-grid > li::marker { content: none; }
 .section:has(.tiles) { max-width: none; padding-block: 1.5rem 3rem; }
+/* ... but its text keeps the width of a reading column (WCAG 1.4.8: at most 80 characters a line) */
+.section:has(.tiles) .section-body > :is(p, ul:not([class]), ol:not([class]), blockquote, h3) {
+  max-width: 38rem; margin-inline: auto; }
 .section-body ul.tiles { padding-inline-start: 0; }
 /* a grid of tiles, looks or pieces written before the first ## heading (in the introduction, which is
    narrow): it takes the width of the page, centred on the text */
@@ -260,7 +286,9 @@ figcaption { font-size: 0.82rem; text-align: center; }
    product card, on every screen */
 .tiles-feature { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 .tiles-feature .tile-photos-1 img { aspect-ratio: 4 / 5; }
-@media (max-width: 35.99rem) { .tiles-feature .tile-photos-1 img { aspect-ratio: 4 / 5; } }
+/* on a phone, two categories a row: all of them seen without scrolling far */
+@media (max-width: 35.99rem) { .tiles-feature { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 0.8rem; }
+  .tiles-feature .tile-photos-1 img { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) { .tile-photos img { transition: none; } .tile > a:hover img { transform: none; } }
 /* category page: one tab per class, the current one underlined in red */
 .category-tabs ul { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; }
@@ -585,9 +613,9 @@ html:has(body.home-slides) { scroll-snap-type: y mandatory; }
    on phones and coloured grounds); lists marked with a stitch ----------------------------------- */
 .home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
 .home-slides .section-body > blockquote, .home-slides .page > .page-header .lead {
-  font-family: var(--font-slide); font-style: normal; font-weight: 300; letter-spacing: -0.005em; }
+  font-family: var(--font-slide); font-style: normal; font-weight: 400; letter-spacing: 0; }
 .home-slides .section-body > p, .home-slides .section-body > ul, .home-slides .section-body > ol,
-.home-slides .section-body > blockquote { font-size: clamp(1.1rem, 0.9rem + 0.55vw, 1.6rem); line-height: 1.45; }
+.home-slides .section-body > blockquote { font-size: clamp(1.2rem, 0.95rem + 0.6vw, 1.75rem); line-height: 1.45; }
 .home-slides .section:not(:has(figure)) .section-body > p,
 .home-slides .section:not(:has(figure)) .section-body > ul,
 .home-slides .section:not(:has(figure)) .section-body > ol,
@@ -603,9 +631,15 @@ html:has(body.home-slides) { scroll-snap-type: y mandatory; }
 .home-slides .section:has(> .section-body > .slide-full) { --stitch: #F2EBDD; }
 .home-slides .section:not(:has(figure)) .section-body > ul > li + li { margin-block-start: 0; }
 
-/* 12c. Alignment: long text justified with hyphenation; short text centred on balanced lines ---- */
+/* 12c. Alignment: long text justified with hyphenation, in a column of at most 38rem (about 70
+   characters a line); short text centred on balanced lines. WCAG 1.4.8 (level AAA, not required)
+   asks for text aligned left: "text-align: start" here if wanted ----------------------------------- */
 .section-body > p, .section-body > ul > li, .section-body > ol > li, .product-story p, .place p {
   text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+/* 12d. The text to read in Newsreader (21 Dec. 2026), the interface stays in Jost ---------------- */
+.intro > p, .section-body > p, .section-body > ul:not([class]) > li, .section-body > ol:not([class]) > li,
+.section-body > blockquote, .lead, .product-story p, .place p, .post p, .columns p {
+  font-family: var(--font-read); font-size: 1.08rem; line-height: 1.6; letter-spacing: 0; }
 .home-slides .section-body > p, .home-slides .section-body > ul > li, .home-slides .section-body > ol > li, .cta {
   text-align: center; hyphens: manual; -webkit-hyphens: manual; }
 @media (max-width: 29.99rem) {      /* a phone column is too narrow for justified text: aligned left */
